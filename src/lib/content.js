@@ -1,10 +1,10 @@
 import rates from '../data/rates.json';
 import site from '../data/site.json';
-import { calculate, findPeriod, valueAt } from './kvp-core.js';
+import { calculate, valueAt } from './kvp-core.js';
 import { fmtDate, inr, ym } from './format.js';
 
 export const periods = rates.periods;
-export const current = periods.at(-1);
+export const current = periods[periods.length - 1];
 export const refDate = site.lastUpdated;
 export const year = refDate.slice(0, 4);
 
@@ -20,6 +20,7 @@ export const amounts = [
   { slug: '10-lakh', value: 1000000, en: '₹10 lakh', hi: '₹10 लाख' },
 ];
 
+/** @type {import('./types').Route[]} */
 export const routes = [
   { key: 'home', path: '' },
   ...amounts.map((a) => ({ key: 'amount', path: `kvp-calculator/${a.slug}`, amount: a })),

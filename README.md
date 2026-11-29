@@ -8,7 +8,9 @@ npm run dev          # local dev
 npm run build        # builds ./dist
 npm run preview      # runs dist in the local Workers runtime (wrangler dev)
 npm run deploy       # build + wrangler deploy
-node scripts/check-seo.mjs   # audits every built page (titles, JSON-LD, hreflang, links)
+npm run check        # astro check (LSP/TypeScript) + SEO audit + text-spacing scan, after a build
+node scripts/check-seo.mjs   # titles, JSON-LD, hreflang, links
+node scripts/check-text.mjs  # words from neighbouring tags never run together
 ```
 
 ## Every quarter (when the new small-savings rates are announced)
@@ -28,3 +30,9 @@ node scripts/check-seo.mjs   # audits every built page (titles, JSON-LD, hreflan
 - `src/lib/kvp-core.js` – maths. `src/lib/render.js` – result panel HTML, used at build time and in the browser so both always match.
 - `src/lib/charts.js` – dependency-free SVG charts. `src/lib/content.js` – page copy, FAQs, routes (EN + HI). `src/lib/ui.js` – UI strings.
 - Routes: `/`, `/kvp-calculator/<amount>/`, `/kvp-interest-rate/`, `/kvp-premature-withdrawal/`, `/post-office-kvp-calculator/`, `/about/`, each also under `/hi/`.
+
+## Text spacing (why `src/lib/spacing.js` exists)
+HTML compression and string-built markup remove the whitespace between tags, so anything that flattens the
+markup (some crawlers, snippet builders) reads neighbouring words as one ("CalculatorInterest rate").
+A build hook in `astro.config.mjs` and the calculator's browser renderer both put a newline between adjacent
+tags. `scripts/check-text.mjs` fails the check if any page regresses.

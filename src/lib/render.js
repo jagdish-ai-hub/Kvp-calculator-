@@ -4,6 +4,7 @@ import { calculate, depositForTarget, findPeriod, valueAt, addMonths } from './k
 import { compact, esc, fmtDate, inr, ym } from './format.js';
 import { donut, growthBars, earlyLine } from './charts.js';
 import { ui } from './ui.js';
+import { spaceTags } from './spacing.js';
 
 export function compute({ amount, date, mode, target, withdrawMonths, periods, quarterEnd, minAmount = 1000 }) {
   let invest = amount;
@@ -52,7 +53,7 @@ export function renderResults(res, lang) {
     return `<tr${r.maturity ? ' class="end"' : ''}><td>${esc(label)}</td><td>${fmtDate(r.date, lang)}</td><td class="hide-sm">${inr(r.interest, lang)}</td><td>${inr(r.value, lang)}</td><td>${esc(st)}</td></tr>`;
   }).join('');
 
-  return `<div class="hero-result"><span class="k">${esc(headLabel)}</span><span class="v">${inr(headValue, lang)}</span></div>
+  return spaceTags(`<div class="hero-result"><span class="k">${esc(headLabel)}</span><span class="v">${inr(headValue, lang)}</span></div>
 <dl class="stats">${stats.join('')}</dl>
 <p class="note">${esc(note)}</p>
 <div class="charts">
@@ -61,7 +62,7 @@ export function renderResults(res, lang) {
 <figure class="chart-card wide"><figcaption>${esc(early ? t.charts.early : t.charts.growth)}</figcaption>${chart2}
 <ul class="legend">${early ? `<li><i class="sw-l"></i>${esc(t.charts.lock)}</li>` : `<li><i class="sw-p"></i>${esc(t.charts.principal)}</li><li><i class="sw-i"></i>${esc(t.charts.interestLegend)}</li>`}</ul></figure>
 </div>
-<h3 class="tbl-title">${esc(t.table.title)}</h3>
+<h2 class="tbl-title">${esc(t.table.title)}</h2>
 <div class="table-wrap"><table><thead><tr><th>${esc(t.table.year)}</th><th>${esc(t.table.date)}</th><th class="hide-sm">${esc(t.table.interest)}</th><th>${esc(t.table.value)}</th><th>${esc(t.table.status)}</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="fine">${esc(t.table.note)}</p>`;
+<p class="fine">${esc(t.table.note)}</p>`);
 }

@@ -1,5 +1,5 @@
 // Plain SVG charts returned as strings so they render at build time and in the browser.
-import { compact, esc, fmtDate, ym } from './format.js';
+import { compact, esc, ym } from './format.js';
 
 const W = 640;
 
@@ -49,7 +49,7 @@ export function growthBars({ rows, amount, maturity, lang, label, yearLabel }) {
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${out}</svg>`;
 }
 
-export function earlyLine({ points, amount, lockMonths, totalMonths, lang, label, lockLabel, startDate }) {
+export function earlyLine({ points, amount, lockMonths, totalMonths, lang, label, lockLabel }) {
   const H = 270, left = lang === 'hi' ? 100 : 74, right = W - 16, top = 22, bottom = H - 34;
   const max = niceMax(amount * 2 * 1.04);
   const sx = (m) => left + ((right - left) * m) / totalMonths;
@@ -74,7 +74,7 @@ export function earlyLine({ points, amount, lockMonths, totalMonths, lang, label
 }
 
 // Step chart of the KVP rate by quarter of purchase.
-export function rateSteps({ periods, lang, label }) {
+export function rateSteps({ periods, label }) {
   const H = 260, left = 46, right = W - 12, top = 20, bottom = H - 34;
   const t0 = Date.parse(periods[0].from), t1 = Date.parse(periods.at(-1).to ?? '2026-12-31');
   const rates = periods.map((p) => p.rate);

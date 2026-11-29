@@ -170,9 +170,9 @@ tr.end td { font-weight: 700; background: var(--amber-soft); }
   .crumbs { margin-top: 12px; font-size: 13px; }
   h1 { font-size: 1.6rem; margin: 6px 0 8px; }
   .lede { font-size: 1rem; margin-bottom: 12px; }
-  .facts { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 16px; padding: 0 16px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .facts::-webkit-scrollbar { display: none; }
-  .facts li { white-space: nowrap; flex: none; }
+  .facts { gap: 6px; margin-bottom: 16px; font-size: 13px; }
+  .facts li { padding: 2px 10px; }
+  .facts .src { display: none; }
   .calc-form { padding: 14px; gap: 14px; }
   .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--soft); padding: 4px; border-radius: 12px; }
   .seg label { text-align: center; padding: 10px 4px; border-radius: 9px; border-color: transparent; background: transparent; font-size: 14px; font-weight: 600; }
@@ -201,3 +201,8 @@ tr.end td { font-weight: 700; background: var(--amber-soft); }
   .disclaimer { margin-top: 32px; }
 }
 @media (max-width: 640px) { .crumbs li[aria-current] { display: none; } .crumbs li + li::before { content: none; } }
+
+main:focus { outline: none; }
+
+/* Skip layout/paint of below-the-fold sections until they approach the viewport. */
+.content > section, .disclaimer, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 480px; }

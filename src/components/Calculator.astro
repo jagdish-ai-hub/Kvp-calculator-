@@ -1,10 +1,12 @@
 ---
 import site from '../data/site.json';
 import { ui } from '../lib/ui';
-import { periods, current, refDate, amounts } from '../lib/content';
+import { periods, refDate } from '../lib/content';
+import type { Lang } from '../lib/types';
 import { compute, renderResults } from '../lib/render';
 import { inr } from '../lib/format';
 
+interface Props { lang: Lang; amount?: number; mode?: 'maturity' | 'target' | 'early' }
 const { lang, amount = 100000, mode = 'maturity' } = Astro.props;
 const t = ui[lang];
 const res = compute({ amount, date: refDate, mode, target: amount * 2, withdrawMonths: 30, periods, quarterEnd: site.rateQuarter.to });
@@ -16,7 +18,7 @@ const quick = [5000, 10000, 50000, 100000, 500000, 1000000];
   <form id="kvp-form" class="card calc-form" data-lang={lang} novalidate>
     <fieldset class="seg full">
       <legend>Mode</legend>
-      {(['maturity', 'target', 'early']).map((k) => (
+      {(['maturity', 'target', 'early'] as const).map((k) => (
         <><input type="radio" name="mode" id={`m-${k}`} value={k} checked={k === mode} /><label for={`m-${k}`}><span class="lg">{t.modes[k]}</span><span class="sm">{t.modesShort[k]}</span></label></>
       ))}
     </fieldset>
@@ -106,6 +108,8 @@ const quick = [5000, 10000, 50000, 100000, 500000, 1000000];
       } catch { /* user cancelled */ }
     });
     document.getElementById('print-btn')!.addEventListener('click', () => window.print());
-    render();
+    // First paint already matches the server render, so refresh once the browser is idle.
+    const idle = (window as any).requestIdleCallback || ((fn: () => void) => setTimeout(fn, 1));
+    idle(render);
   }
 </script>

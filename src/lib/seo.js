@@ -1,6 +1,6 @@
 import site from '../data/site.json';
 import { ui } from './ui.js';
-import { meta, faqs, current, amounts } from './content.js';
+import { meta, faqs } from './content.js';
 
 export const pageUrl = (lang, path) => `${site.siteUrl}${lang === 'hi' ? '/hi' : ''}/${path ? path + '/' : ''}`;
 export const localPath = (lang, path) => `${lang === 'hi' ? '/hi' : ''}/${path ? path + '/' : ''}`;

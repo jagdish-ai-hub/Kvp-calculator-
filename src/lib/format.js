@@ -11,6 +11,7 @@ export function compact(n, lang = 'en') {
   return `₹${Math.round(n)}`;
 }
 
+/** @param {string} iso @param {'en'|'hi'} [lang] @param {Intl.DateTimeFormatOptions} [opts] */
 export function fmtDate(iso, lang = 'en', opts = { day: 'numeric', month: 'short', year: 'numeric' }) {
   return new Intl.DateTimeFormat(loc(lang), { ...opts, timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
 }

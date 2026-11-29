@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Calculator from './Calculator.astro';
 import { ui } from '../lib/ui';
-import { meta, faqs, sections, amounts, periods, current, otherSmallSavings, refDate } from '../lib/content';
+import { meta, faqs, sections, amounts, periods, current, otherSmallSavings } from '../lib/content';
+import type { Lang, Route } from '../lib/types';
 import { localPath } from '../lib/seo';
 import { fmtDate } from '../lib/format';
 import { rateSteps, rateBars } from '../lib/charts';
 import site from '../data/site.json';
 
+interface Props { lang: Lang; route: Route }
 const { lang, route } = Astro.props;
 const t = ui[lang];
 const m = meta(lang, route);
@@ -15,10 +17,10 @@ const secs = sections(lang, route);
 const f = route.key === 'about' ? [] : faqs(lang, route.key, route);
 const showCalc = ['home', 'amount', 'early', 'post'].includes(route.key);
 const calcMode = route.key === 'early' ? 'early' : 'maturity';
-const calcAmount = route.key === 'amount' ? route.amount.value : 100000;
+const calcAmount = route.amount?.value ?? 100000;
 const q = site.rateQuarter;
 const history = [...periods].reverse();
-const steps = route.key === 'rate' ? rateSteps({ periods, lang, label: t.charts.rates }) : '';
+const steps = route.key === 'rate' ? rateSteps({ periods, label: t.charts.rates }) : '';
 const bars = route.key === 'rate' ? rateBars({ items: otherSmallSavings, lang, label: lang === 'hi' ? 'पोस्ट ऑफिस योजनाओं की दरें' : 'Post office scheme rates' }) : '';
 const home = localPath(lang, '');
 const L = (p: string) => localPath(lang, p);
@@ -33,9 +35,9 @@ const en = lang === 'en';
   <p class="lede">{m.lede}</p>
   <ul class="facts">
     <li><strong>{current.rate}%</strong> p.a. · {current.months} {lang === 'hi' ? 'महीने' : 'months'}</li>
-    <li>{t.rateFor} <strong>{lang === 'hi' ? q.labelHi : q.label}</strong></li>
-    <li class="fresh">{t.updated}: <time datetime={site.lastUpdated}><strong>{fmtDate(site.lastUpdated, lang)}</strong></time></li>
-    <li><a href={site.sourceUrl} rel="noopener">{t.source}: India Post</a></li>
+    <li>{t.rateChip}: <strong>{lang === 'hi' ? q.shortHi : q.short}</strong></li>
+    <li class="fresh">{t.updatedShort}: <time datetime={site.lastUpdated}><strong>{fmtDate(site.lastUpdated, lang)}</strong></time></li>
+    <li class="src"><a href={site.sourceUrl} rel="noopener">{t.source}: India Post</a></li>
   </ul>
 
   {showCalc && <Calculator lang={lang} amount={calcAmount} mode={calcMode} />}
