@@ -40,7 +40,7 @@ export function buildJsonLd(lang, route) {
 
   if (route.key === 'home') {
     graph.push({ '@type': 'WebSite', '@id': `${site.siteUrl}/#website`, url: `${site.siteUrl}/`, name: site.siteName, inLanguage: ['en-IN', 'hi-IN'], publisher: { '@id': `${site.siteUrl}/#org` } });
-    graph.push({ '@type': 'Organization', '@id': `${site.siteUrl}/#org`, name: site.siteName, url: `${site.siteUrl}/`, logo: `${site.siteUrl}/favicon.svg` });
+    graph.push({ '@type': 'Organization', '@id': `${site.siteUrl}/#org`, name: site.siteName, url: `${site.siteUrl}/`, logo: { '@type': 'ImageObject', url: `${site.siteUrl}/icon-512.png`, width: 512, height: 512 } });
   }
 
   const f = route.key === 'about' ? [] : faqs(lang, route.key, route);

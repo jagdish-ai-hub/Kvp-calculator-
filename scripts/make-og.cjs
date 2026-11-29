@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 const html = `<html><body style="margin:0;width:1200px;height:630px;background:#fff;font-family:system-ui,'Noto Sans','Noto Sans Devanagari',sans-serif;color:#1a2230;position:relative">
 <div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:16px">
-<div style="width:52px;height:52px;border-radius:11px;background:#1f3a5f;color:#fff;font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center">K</div>
+<div style="width:56px;height:56px"><svg width='56' height='56' viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f3a5f"/><path d="M20 33 L45 14" stroke="#e0872f" stroke-width="9.5" fill="none"/><path d="M20 33 L46 51" stroke="#fff" stroke-width="9.5" fill="none"/><rect x="14.5" y="13" width="10" height="38" rx="1.5" fill="#fff"/></svg></div>
 <div style="font-size:30px;font-weight:700">KVP Calculator</div></div>
 <div style="position:absolute;left:72px;top:190px;width:640px">
 <div style="font-size:64px;line-height:1.1;font-weight:800;letter-spacing:-1.5px">Kisan Vikas Patra maturity calculator</div>

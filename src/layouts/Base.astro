@@ -30,7 +30,11 @@ const nav = [
     <link rel="alternate" hreflang="hi-IN" href={pageUrl('hi', route.path)} />
     <link rel="alternate" hreflang="x-default" href={pageUrl('en', route.path)} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.siteName} />
     <meta property="og:title" content={m.title} />
@@ -48,7 +52,7 @@ const nav = [
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={localPath(lang, '')}>
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1f3a5f"/><path d="M18 14h8v14l12-14h10L34 31l15 19H38L26 35v15h-8z" fill="#fff"/></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f3a5f"/><path d="M20 33 L45 14" stroke="#e0872f" stroke-width="9.5" fill="none"/><path d="M20 33 L46 51" stroke="#fff" stroke-width="9.5" fill="none"/><rect x="14.5" y="13" width="10" height="38" rx="1.5" fill="#fff"/></svg>
           <span>{t.siteName}</span>
         </a>
         <nav class="nav" aria-label="Main">
