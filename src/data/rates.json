@@ -1,0 +1,17 @@
+{
+  "_note": "KVP rate history since the 2014 relaunch. A certificate keeps the rate and maturity period of the quarter it was bought in. Check every row against the official Ministry of Finance notifications before launch. Each row should satisfy (1 + rate)^(months/12) ≈ 2.",
+  "periods": [
+    { "from": "2014-09-01", "to": "2016-03-31", "rate": 8.7, "months": 100 },
+    { "from": "2016-04-01", "to": "2016-09-30", "rate": 7.8, "months": 110 },
+    { "from": "2016-10-01", "to": "2017-03-31", "rate": 7.7, "months": 112 },
+    { "from": "2017-04-01", "to": "2017-06-30", "rate": 7.6, "months": 113 },
+    { "from": "2017-07-01", "to": "2017-12-31", "rate": 7.5, "months": 115 },
+    { "from": "2018-01-01", "to": "2018-09-30", "rate": 7.3, "months": 118 },
+    { "from": "2018-10-01", "to": "2019-06-30", "rate": 7.7, "months": 112 },
+    { "from": "2019-07-01", "to": "2020-03-31", "rate": 7.6, "months": 113 },
+    { "from": "2020-04-01", "to": "2022-09-30", "rate": 6.9, "months": 124 },
+    { "from": "2022-10-01", "to": "2022-12-31", "rate": 7.0, "months": 123 },
+    { "from": "2023-01-01", "to": "2023-03-31", "rate": 7.2, "months": 120 },
+    { "from": "2023-04-01", "to": "2026-12-31", "rate": 7.5, "months": 115 }
+  ]
+}

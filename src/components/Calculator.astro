@@ -1,0 +1,111 @@
+---
+import site from '../data/site.json';
+import { ui } from '../lib/ui';
+import { periods, current, refDate, amounts } from '../lib/content';
+import { compute, renderResults } from '../lib/render';
+import { inr } from '../lib/format';
+
+const { lang, amount = 100000, mode = 'maturity' } = Astro.props;
+const t = ui[lang];
+const res = compute({ amount, date: refDate, mode, target: amount * 2, withdrawMonths: 30, periods, quarterEnd: site.rateQuarter.to });
+const html = renderResults(res, lang);
+const marks = [30, 36, 48, 60, 72, 84, 96, 108];
+const quick = [5000, 10000, 50000, 100000, 500000, 1000000];
+---
+<section id="calc" aria-label={t.siteName}>
+  <form id="kvp-form" class="card calc-form" data-lang={lang} novalidate>
+    <fieldset class="seg full">
+      <legend>Mode</legend>
+      {(['maturity', 'target', 'early']).map((k) => (
+        <><input type="radio" name="mode" id={`m-${k}`} value={k} checked={k === mode} /><label for={`m-${k}`}>{t.modes[k]}</label></>
+      ))}
+    </fieldset>
+    <div>
+      <label class="l" for="amount" id="amount-label">{mode === 'target' ? t.targetAmount : t.amount}</label>
+      <input class="input" id="amount" name="amount" type="number" inputmode="numeric" min="1000" step="100" value={amount} />
+      <p class="err" id="amount-error" role="alert" hidden></p>
+      <div class="chips" aria-label={t.quick}>
+        {quick.map((q) => <button type="button" class="chip" data-amount={q}>{inr(q, lang)}</button>)}
+      </div>
+    </div>
+    <div>
+      <label class="l" for="date">{t.date}</label>
+      <input class="input" id="date" name="date" type="date" value={refDate} min="2014-09-01" />
+    </div>
+    <div id="early-wrap" hidden={mode !== 'early'}>
+      <label class="l" for="withdraw">{t.withdrawAfter}</label>
+      <select class="input" id="withdraw" name="withdraw">
+        {marks.map((m) => <option value={m} selected={m === 30}>{t.monthsOption(m)}</option>)}
+        <option value="9999">{t.maturityOption}</option>
+      </select>
+    </div>
+  </form>
+  <div id="kvp-out" class="card out" aria-live="polite" set:html={html} />
+  <div class="actions">
+    <button type="button" class="btn" id="share-btn">{t.share}</button>
+    <button type="button" class="btn" id="print-btn">{t.print}</button>
+  </div>
+</section>
+
+<script>
+  import { compute, renderResults } from '../lib/render.js';
+  import { ui } from '../lib/ui.js';
+  import rates from '../data/rates.json';
+  import site from '../data/site.json';
+
+  const form = document.getElementById('kvp-form') as HTMLFormElement | null;
+  if (form) {
+    const lang = (form.dataset.lang as 'en' | 'hi') || 'en';
+    const t = ui[lang];
+    const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const out = document.getElementById('kvp-out')!;
+    const amountEl = $('amount'), dateEl = $('date'), errEl = document.getElementById('amount-error')!;
+    const withdrawEl = document.getElementById('withdraw') as HTMLSelectElement;
+    const earlyWrap = document.getElementById('early-wrap')!;
+    const labelEl = document.getElementById('amount-label')!;
+    const modeVal = () => (form.querySelector('input[name="mode"]:checked') as HTMLInputElement).value;
+
+    const p = new URLSearchParams(location.search);
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const pm = p.get('mode');
+    if (pm === 'target' || pm === 'early' || pm === 'maturity') (form.querySelector(`input[value="${pm}"]`) as HTMLInputElement).checked = true;
+    if (p.get('amount')) amountEl.value = p.get('amount')!;
+    dateEl.value = p.get('date') || todayIso;
+    if (p.get('after')) withdrawEl.value = p.get('after')!;
+
+    const fail = (msg: string) => { errEl.textContent = msg; errEl.hidden = false; amountEl.setAttribute('aria-invalid', 'true'); };
+
+    function render() {
+      const mode = modeVal();
+      earlyWrap.hidden = mode !== 'early';
+      labelEl.textContent = mode === 'target' ? t.targetAmount : t.amount;
+      const raw = Math.round(Number(amountEl.value));
+      if (mode === 'target' ? !(raw >= 2000) : !(raw >= site.minAmount)) return fail(mode === 'target' ? t.err.target : t.err.min);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateEl.value) || dateEl.value < '2014-09-01') return fail(t.err.date);
+      errEl.hidden = true; amountEl.removeAttribute('aria-invalid');
+      const res = compute({ amount: raw, date: dateEl.value, mode, target: raw, withdrawMonths: Number(withdrawEl.value), periods: rates.periods, quarterEnd: site.rateQuarter.to });
+      out.innerHTML = renderResults(res, lang);
+      const u = new URL(location.href);
+      u.search = '';
+      u.searchParams.set('amount', String(raw));
+      if (mode !== 'maturity') u.searchParams.set('mode', mode);
+      if (mode === 'early') u.searchParams.set('after', withdrawEl.value);
+      if (dateEl.value !== todayIso) u.searchParams.set('date', dateEl.value);
+      history.replaceState(null, '', u);
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+    form.querySelectorAll<HTMLButtonElement>('[data-amount]').forEach((b) => b.addEventListener('click', () => { amountEl.value = b.dataset.amount!; render(); }));
+    const share = document.getElementById('share-btn')!;
+    share.addEventListener('click', async () => {
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+        else { await navigator.clipboard.writeText(location.href); share.textContent = t.copied; }
+      } catch { /* user cancelled */ }
+    });
+    document.getElementById('print-btn')!.addEventListener('click', () => window.print());
+    render();
+  }
+</script>

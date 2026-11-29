@@ -1,0 +1,9 @@
+---
+import Page from '../components/Page.astro';
+import { routes } from '../lib/content';
+export function getStaticPaths() {
+  return routes.map((route) => ({ params: { path: route.path || undefined }, props: { route } }));
+}
+const { route } = Astro.props;
+---
+<Page lang="en" route={route} />

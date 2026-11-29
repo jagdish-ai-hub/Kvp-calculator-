@@ -1,0 +1,76 @@
+---
+import '../styles.css';
+import site from '../data/site.json';
+import { ui } from '../lib/ui';
+import { meta } from '../lib/content';
+import { buildJsonLd, pageUrl, localPath } from '../lib/seo';
+import { fmtDate } from '../lib/format';
+
+const { lang, route } = Astro.props;
+const t = ui[lang];
+const m = meta(lang, route);
+const url = pageUrl(lang, route.path);
+const other = lang === 'en' ? 'hi' : 'en';
+const jsonld = buildJsonLd(lang, route);
+const nav = [
+  ['', t.nav.home], ['kvp-interest-rate', t.nav.rate], ['kvp-premature-withdrawal', t.nav.early], ['post-office-kvp-calculator', t.nav.post], ['about', t.nav.about],
+];
+---
+<!doctype html>
+<html lang={lang === 'hi' ? 'hi-IN' : 'en-IN'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{m.title}</title>
+    <meta name="description" content={m.description} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="en-IN" href={pageUrl('en', route.path)} />
+    <link rel="alternate" hreflang="hi-IN" href={pageUrl('hi', route.path)} />
+    <link rel="alternate" hreflang="x-default" href={pageUrl('en', route.path)} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:title" content={m.title} />
+    <meta property="og:description" content={m.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+    <meta property="og:locale:alternate" content={lang === 'hi' ? 'en_IN' : 'hi_IN'} />
+    <meta property="og:image" content={`${site.siteUrl}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:modified_time" content={site.lastUpdated} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </head>
+  <body>
+    <a class="skip" href="#calc">{t.skip}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={localPath(lang, '')}>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1f3a5f"/><path d="M18 14h8v14l12-14h10L34 31l15 19H38L26 35v15h-8z" fill="#fff"/></svg>
+          <span>{t.siteName}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map(([p, label]) => <a href={localPath(lang, p)} aria-current={p === route.path ? 'page' : undefined}>{label}</a>)}
+          <a class="lang" href={localPath(other, route.path)} hreflang={other === 'hi' ? 'hi-IN' : 'en-IN'} lang={other === 'hi' ? 'hi' : 'en'} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+      <p class="disclaimer">{t.disclaimer}</p>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav aria-label="Footer">
+          <a href={localPath(lang, 'about')}>{t.footer.about}</a>
+          <a href={localPath(lang, 'kvp-interest-rate')}>{t.footer.rate}</a>
+          <a href={localPath(lang, 'kvp-premature-withdrawal')}>{t.footer.early}</a>
+          <a href={localPath(lang, 'post-office-kvp-calculator')}>{t.footer.post}</a>
+        </nav>
+        <div>© {site.lastUpdated.slice(0, 4)} {t.siteName} · {t.updated}: <time datetime={site.lastUpdated}>{fmtDate(site.lastUpdated, lang)}</time></div>
+      </div>
+    </footer>
+  </body>
+</html>

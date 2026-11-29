@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from './Calculator.astro';
+import { ui } from '../lib/ui';
+import { meta, faqs, sections, amounts, periods, current, otherSmallSavings, refDate } from '../lib/content';
+import { localPath } from '../lib/seo';
+import { fmtDate } from '../lib/format';
+import { rateSteps, rateBars } from '../lib/charts';
+import site from '../data/site.json';
+
+const { lang, route } = Astro.props;
+const t = ui[lang];
+const m = meta(lang, route);
+const secs = sections(lang, route);
+const f = route.key === 'about' ? [] : faqs(lang, route.key, route);
+const showCalc = ['home', 'amount', 'early', 'post'].includes(route.key);
+const calcMode = route.key === 'early' ? 'early' : 'maturity';
+const calcAmount = route.key === 'amount' ? route.amount.value : 100000;
+const q = site.rateQuarter;
+const history = [...periods].reverse();
+const steps = route.key === 'rate' ? rateSteps({ periods, lang, label: t.charts.rates }) : '';
+const bars = route.key === 'rate' ? rateBars({ items: otherSmallSavings, lang, label: lang === 'hi' ? 'पोस्ट ऑफिस योजनाओं की दरें' : 'Post office scheme rates' }) : '';
+const home = localPath(lang, '');
+const L = (p: string) => localPath(lang, p);
+const en = lang === 'en';
+---
+<Base lang={lang} route={route}>
+  <ol class="crumbs" aria-label="Breadcrumb">
+    <li><a href={home}>{t.breadcrumbHome}</a></li>
+    {route.key !== 'home' && <li aria-current="page">{m.h1}</li>}
+  </ol>
+  <h1>{m.h1}</h1>
+  <p class="lede">{m.lede}</p>
+  <ul class="facts">
+    <li><strong>{current.rate}%</strong> p.a. · {current.months} {lang === 'hi' ? 'महीने' : 'months'}</li>
+    <li>{t.rateFor} <strong>{lang === 'hi' ? q.labelHi : q.label}</strong></li>
+    <li class="fresh">{t.updated}: <time datetime={site.lastUpdated}><strong>{fmtDate(site.lastUpdated, lang)}</strong></time></li>
+    <li><a href={site.sourceUrl} rel="noopener">{t.source}: India Post</a></li>
+  </ul>
+
+  {showCalc && <Calculator lang={lang} amount={calcAmount} mode={calcMode} />}
+
+  <div class="content">
+    {secs.map((s) => (
+      <section id={s.id}>
+        <h2>{s.h2}</h2>
+        {s.p?.map((x) => <p set:html={x} />)}
+        {s.ol && <ol>{s.ol.map((x) => <li>{x}</li>)}</ol>}
+        {s.table && (
+          <div class="table-wrap">
+            <table class={['early', 'tbl'].includes(s.id) ? '' : 'kv'}>
+              {['early', 'tbl'].includes(s.id) ? (
+                <><thead><tr>{s.table[0].map((c) => <th>{c}</th>)}</tr></thead><tbody>{s.table.slice(1).map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></>
+              ) : (
+                <tbody>{s.table.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}</tbody>
+              )}
+            </table>
+          </div>
+        )}
+      </section>
+    ))}
+
+    {route.key === 'rate' && (
+      <>
+        <section id="history">
+          <h2>{en ? 'KVP interest rate history since 2014' : '2014 से KVP ब्याज दर का इतिहास'}</h2>
+          <figure class="chart-card"><figcaption>{t.charts.rates}</figcaption><Fragment set:html={steps} /></figure>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>{en ? 'Bought between' : 'खरीद की अवधि'}</th><th>{en ? 'Rate p.a.' : 'वार्षिक दर'}</th><th>{en ? 'Doubles in' : 'दोगुना होने में'}</th></tr></thead>
+              <tbody>
+                {history.map((p, i) => (
+                  <tr class={i === 0 ? 'end' : ''}><td>{fmtDate(p.from, lang, { month: 'short', year: 'numeric' })} – {i === 0 ? fmtDate(q.to, lang, { month: 'short', year: 'numeric' }) : fmtDate(p.to, lang, { month: 'short', year: 'numeric' })}</td><td>{p.rate}%</td><td>{p.months} {en ? 'months' : 'महीने'}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">{en ? 'Older periods are compiled from public notifications. If you hold an older certificate, check the rate printed on it or ask your post office.' : 'पुराने समय की दरें सार्वजनिक अधिसूचनाओं से जुटाई गई हैं। पुराना प्रमाणपत्र हो तो उस पर छपी दर देखें या पोस्ट ऑफिस से पूछें।'}</p>
+        </section>
+        <section id="compare">
+          <h2>{en ? 'KVP vs other post office schemes' : 'KVP बनाम दूसरी पोस्ट ऑफिस योजनाएँ'}</h2>
+          <figure class="chart-card"><figcaption>{en ? `Interest rates, ${q.label}` : `ब्याज दरें, ${q.labelHi}`}</figcaption><Fragment set:html={bars} /></figure>
+          <p class="fine">{en ? 'Rates as listed by India Post. Schemes differ in lock-in, compounding and tax treatment, so a higher rate is not automatically better for you.' : 'दरें इंडिया पोस्ट के अनुसार। योजनाओं में लॉक-इन, चक्रवृद्धि और कर नियम अलग हैं, इसलिए ऊँची दर हमेशा आपके लिए बेहतर नहीं होती।'}</p>
+        </section>
+      </>
+    )}
+
+    {['home', 'amount', 'post', 'early'].includes(route.key) && (
+      <section id="amounts">
+        <h2>{en ? 'KVP calculator for common amounts' : 'आम राशियों के लिए KVP कैलकुलेटर'}</h2>
+        <ul class="amount-grid">
+          {amounts.map((a) => <li><a href={L(`kvp-calculator/${a.slug}`)} aria-current={route.amount?.slug === a.slug ? 'page' : undefined}>{lang === 'hi' ? a.hi : a.en}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    {f.length > 0 && (
+      <section id="faq" class="faq">
+        <h2>{t.faqTitle}</h2>
+        {f.map((x, i) => <details open={i === 0}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+      </section>
+    )}
+  </div>
+</Base>
