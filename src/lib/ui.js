@@ -2,6 +2,8 @@ export const ui = {
   en: {
     siteName: 'KVP Calculator',
     nav: { home: 'Calculator', rate: 'Interest rate', early: 'Early withdrawal', post: 'Post office KVP', about: 'About' },
+    navShort: { home: 'Calculator', rate: 'Rate', early: 'Early exit', post: 'Post office' },
+    modesShort: { maturity: 'Maturity', target: 'Target', early: 'Early exit' },
     langSwitch: 'हिंदी',
     langSwitchLabel: 'Hindi version',
     skip: 'Skip to calculator',
@@ -46,6 +48,8 @@ export const ui = {
   hi: {
     siteName: 'KVP कैलकुलेटर',
     nav: { home: 'कैलकुलेटर', rate: 'ब्याज दर', early: 'समय से पहले निकासी', post: 'पोस्ट ऑफिस KVP', about: 'हमारे बारे में' },
+    navShort: { home: 'कैलकुलेटर', rate: 'ब्याज दर', early: 'निकासी', post: 'पोस्ट ऑफिस' },
+    modesShort: { maturity: 'परिपक्वता', target: 'लक्ष्य', early: 'निकासी' },
     langSwitch: 'English',
     langSwitchLabel: 'अंग्रेज़ी संस्करण',
     skip: 'कैलकुलेटर पर जाएँ',

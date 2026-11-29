@@ -5,10 +5,10 @@ const fs = require('fs');
 const path = require('path');
 const pub = path.join(__dirname, '../public/');
 
-const glyph = `<path d="M20 33 L45 14" stroke="#e0872f" stroke-width="9.5" fill="none"/><path d="M20 33 L46 51" stroke="#fff" stroke-width="9.5" fill="none"/><rect x="14.5" y="13" width="10" height="38" rx="1.5" fill="#fff"/>`;
+const glyph = `<path d="M20 33 L45 14" stroke="#e8b647" stroke-width="9.5" fill="none"/><path d="M20 33 L46 51" stroke="#fff" stroke-width="9.5" fill="none"/><rect x="14.5" y="13" width="10" height="38" rx="1.5" fill="#fff"/>`;
 // rounded tile (favicons, schema logo) vs full-bleed square (apple-touch, maskable)
-const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" rx="14" fill="#1f3a5f"/>${glyph}</svg>`;
-const bleed = (scale) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#1f3a5f"/><g transform="translate(32 32) scale(${scale}) translate(-32 -32)">${glyph}</g></svg>`;
+const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" rx="14" fill="#234b3c"/>${glyph}</svg>`;
+const bleed = (scale) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#234b3c"/><g transform="translate(32 32) scale(${scale}) translate(-32 -32)">${glyph}</g></svg>`;
 
 const jobs = [
   ['favicon-16.png', 16, tile, true], ['favicon-32.png', 32, tile, true], ['favicon-48.png', 48, tile, true],
@@ -21,7 +21,7 @@ const jobs = [
   const p = await b.newPage();
   for (const [name, size, svg, transparent] of jobs) {
     await p.setViewportSize({ width: size, height: size });
-    await p.setContent(`<html><body style="margin:0;background:${transparent ? 'transparent' : '#1f3a5f'};width:${size}px;height:${size}px">${svg}</body></html>`);
+    await p.setContent(`<html><body style="margin:0;background:${transparent ? 'transparent' : '#234b3c'};width:${size}px;height:${size}px">${svg}</body></html>`);
     await p.screenshot({ path: pub + name, omitBackground: transparent, clip: { x: 0, y: 0, width: size, height: size } });
   }
   // Horizontal lockup for sharing / documents
@@ -46,7 +46,7 @@ const jobs = [
   });
   fs.writeFileSync(pub + 'favicon.ico', Buffer.concat([head, ...dir, ...imgs]));
   fs.writeFileSync(pub + 'site.webmanifest', JSON.stringify({
-    name: 'KVP Calculator', short_name: 'KVP Calculator', start_url: '/', display: 'browser', background_color: '#ffffff', theme_color: '#1f3a5f',
+    name: 'KVP Calculator', short_name: 'KVP Calculator', start_url: '/', display: 'browser', background_color: '#ffffff', theme_color: '#234b3c',
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

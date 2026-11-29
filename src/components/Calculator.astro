@@ -17,7 +17,7 @@ const quick = [5000, 10000, 50000, 100000, 500000, 1000000];
     <fieldset class="seg full">
       <legend>Mode</legend>
       {(['maturity', 'target', 'early']).map((k) => (
-        <><input type="radio" name="mode" id={`m-${k}`} value={k} checked={k === mode} /><label for={`m-${k}`}>{t.modes[k]}</label></>
+        <><input type="radio" name="mode" id={`m-${k}`} value={k} checked={k === mode} /><label for={`m-${k}`}><span class="lg">{t.modes[k]}</span><span class="sm">{t.modesShort[k]}</span></label></>
       ))}
     </fieldset>
     <div>
