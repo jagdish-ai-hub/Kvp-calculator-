@@ -206,3 +206,9 @@ main:focus { outline: none; }
 
 /* Skip layout/paint of below-the-fold sections until they approach the viewport. */
 .content > section, .disclaimer, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+
+.more-tools { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 12px; }
+.more-tools h2 { margin-top: 0; }
+.more-tools .amount-grid a { background: #fff; }
+.more-line { margin: 0 0 10px; }
+@media (max-width: 640px) { .more-tools { padding: 16px 14px 8px; } }

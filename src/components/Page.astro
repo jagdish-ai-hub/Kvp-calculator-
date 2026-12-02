@@ -8,6 +8,7 @@ import { localPath } from '../lib/seo';
 import { fmtDate } from '../lib/format';
 import { rateSteps, rateBars } from '../lib/charts';
 import site from '../data/site.json';
+import { moreTools } from '../lib/moretools';
 
 interface Props { lang: Lang; route: Route }
 const { lang, route } = Astro.props;
@@ -25,6 +26,7 @@ const bars = route.key === 'rate' ? rateBars({ items: otherSmallSavings, lang, l
 const home = localPath(lang, '');
 const L = (p: string) => localPath(lang, p);
 const en = lang === 'en';
+const more = moreTools[lang];
 ---
 <Base lang={lang} route={route}>
   <ol class="crumbs" aria-label="Breadcrumb">
@@ -95,6 +97,14 @@ const en = lang === 'en';
         </ul>
       </section>
     )}
+
+    <section id="more-tools" class="more-tools">
+      <h2>{more.h2}</h2>
+      <p set:html={more.intro} />
+      <ul class="amount-grid">
+        {more.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener" title={`${l.label} (${more.newTab})`}>{l.label} <span aria-hidden="true">↗</span></a></li>)}
+      </ul>
+    </section>
 
     {f.length > 0 && (
       <section id="faq" class="faq">

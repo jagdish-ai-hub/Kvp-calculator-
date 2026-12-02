@@ -6,6 +6,7 @@ import { meta } from '../lib/content';
 import type { Lang, Route } from '../lib/types';
 import { buildJsonLd, pageUrl, localPath } from '../lib/seo';
 import { fmtDate } from '../lib/format';
+import { moreTools } from '../lib/moretools';
 
 interface Props { lang: Lang; route: Route }
 const { lang, route } = Astro.props;
@@ -13,6 +14,7 @@ const t = ui[lang];
 const m = meta(lang, route);
 const url = pageUrl(lang, route.path);
 const other = lang === 'en' ? 'hi' : 'en';
+const more = moreTools[lang];
 const jsonld = buildJsonLd(lang, route);
 const icons: Record<string, string> = {
   '': '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/>',
@@ -90,6 +92,7 @@ const nav = [
           <a href={localPath(lang, 'kvp-premature-withdrawal')}>{t.footer.early}</a>
           <a href={localPath(lang, 'post-office-kvp-calculator')}>{t.footer.post}</a>
         </nav>
+        <p class="more-line">{more.footer}: {more.footerLinks.map(({ label, i }, k) => <><a href={more.links[i].href} target="_blank" rel="noopener">{label}</a>{k < more.footerLinks.length - 1 ? ' · ' : ''}</>)}</p>
         <div>© {site.lastUpdated.slice(0, 4)} {t.siteName} · {t.updated}: <time datetime={site.lastUpdated}>{fmtDate(site.lastUpdated, lang)}</time></div>
       </div>
     </footer>
