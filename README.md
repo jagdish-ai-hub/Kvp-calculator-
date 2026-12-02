@@ -21,7 +21,8 @@ node scripts/check-text.mjs  # words from neighbouring tags never run together
 5. Only change `lastUpdated` when something real changed.
 
 ## Before launch
-- Set the real domain in `src/data/site.json` (`siteUrl`); canonical, hreflang, sitemap, robots and JSON-LD all read from it.
+- The domain is set in `src/data/site.json` (`siteUrl`, currently `https://kvp.mutualfundcompare.in`); canonical, hreflang, sitemap, robots and JSON-LD all read from it. Attach that hostname to the Worker as a custom domain in Cloudflare.
+- Microsoft Clarity runs on every page (`clarityId` in `src/data/site.json`).
 - Confirm against India Post / Ministry of Finance: early-withdrawal schedule, eligibility notes, rate history before Apr 2023 (see `src/lib/content.js`).
 - Regenerate the share image with `node scripts/make-og.cjs` if branding changes.
 - Add the site to Google Search Console and submit `/sitemap-index.xml`.
