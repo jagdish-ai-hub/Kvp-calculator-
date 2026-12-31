@@ -6,7 +6,7 @@ import { fmtDate, inr, ym } from './format.js';
 export const periods = rates.periods;
 export const current = periods[periods.length - 1];
 export const refDate = site.lastUpdated;
-export const year = refDate.slice(0, 4);
+export const year = site.titleYear;
 
 export const amounts = [
   { slug: '1000', value: 1000, en: '₹1,000', hi: '₹1,000' },
@@ -59,10 +59,10 @@ export function meta(lang, route) {
     }
     case 'rate':
       return en
-        ? { title: `KVP Interest Rate ${year}: ${R}% & Rate History (Oct–Dec)`, h1: `KVP Interest Rate ${year}: ${R}% p.a.`,
+        ? { title: `KVP Interest Rate ${year}: ${R}% & Rate History`, h1: `KVP Interest Rate ${year}: ${R}% p.a.`,
             description: `KVP interest rate is ${R}% p.a. compounded yearly (${q.label}); money doubles in ${M} months. Rate history since 2014 and a comparison with post office schemes.`,
             lede: `The Government of India reviews small-savings rates every quarter. This page tracks the KVP rate and shows how it has moved.` }
-        : { title: `KVP ब्याज दर ${year}: ${R}% और दर का इतिहास (अक्टूबर–दिसंबर)`, h1: `KVP ब्याज दर ${year}: ${R}% वार्षिक`,
+        : { title: `KVP ब्याज दर ${year}: ${R}% और दर का इतिहास`, h1: `KVP ब्याज दर ${year}: ${R}% वार्षिक`,
             description: `किसान विकास पत्र की ब्याज दर ${R}% वार्षिक (चक्रवृद्धि) है और राशि ${M} महीनों में दोगुनी होती है। 2014 से दर का इतिहास और पोस्ट ऑफिस की दूसरी योजनाओं से तुलना।`,
             lede: `भारत सरकार छोटी बचत योजनाओं की दरें हर तिमाही तय करती है। यहाँ KVP की दर और उसका इतिहास है।` };
     case 'early':
@@ -161,14 +161,14 @@ export function faqs(lang, key, route) {
     return en
       ? [
           base[0], base[6],
-          { q: 'When does the KVP rate change?', a: 'The Ministry of Finance announces small-savings rates quarter by quarter, usually near the end of the previous quarter. The next review is for the January–March quarter.' },
+          { q: 'When does the KVP rate change?', a: 'The Ministry of Finance announces small-savings rates quarter by quarter, usually near the end of the previous quarter. The next review is for the April–June quarter.' },
           { q: 'What was the highest KVP rate?', a: `The scheme relaunched in 2014 at 8.7%, with money doubling in 100 months. The rate has been lower since.` },
           { q: 'Is KVP better than NSC or a bank FD?', a: `It depends on the rate when you buy and the time you can stay invested. KVP doubles money in ${ym(M, 'en')} with a government guarantee, NSC is a 5-year certificate, and FD rates differ by bank. Compare the rates on this page with your bank’s.` },
           base[1],
         ]
       : [
           base[0], base[6],
-          { q: 'KVP की दर कब बदलती है?', a: 'वित्त मंत्रालय छोटी बचत की दरें हर तिमाही घोषित करता है, आमतौर पर पिछली तिमाही के अंत के आसपास। अगली समीक्षा जनवरी–मार्च तिमाही की है।' },
+          { q: 'KVP की दर कब बदलती है?', a: 'वित्त मंत्रालय छोटी बचत की दरें हर तिमाही घोषित करता है, आमतौर पर पिछली तिमाही के अंत के आसपास। अगली समीक्षा अप्रैल–जून तिमाही की है।' },
           { q: 'KVP की अब तक की सबसे ऊँची दर कितनी रही?', a: 'योजना 2014 में 8.7% दर पर दोबारा शुरू हुई थी, तब पैसा 100 महीने में दोगुना होता था। उसके बाद दर घटी है।' },
           { q: 'क्या KVP, NSC या बैंक FD से बेहतर है?', a: `यह खरीद के समय की दर और आप कितने समय निवेश रख सकते हैं, इस पर निर्भर है। KVP सरकारी गारंटी के साथ ${ym(M, 'hi')} में पैसा दोगुना करता है, NSC 5 साल का प्रमाणपत्र है, और FD की दरें बैंक के अनुसार अलग होती हैं। इस पेज की दरों को अपने बैंक की दर से मिला लें।` },
           base[1],
@@ -267,8 +267,8 @@ export function sections(lang, route) {
         'The Ministry of Finance announces rates each quarter. We check the India Post page when a new quarter starts, update the rate and the “last updated” date together, and note any change in rules. The date on a page changes only when something on it actually changes.'] }
       : { id: 'update', h2: 'यह साइट कब अपडेट होती है', p: [
         'वित्त मंत्रालय हर तिमाही दरें घोषित करता है। नई तिमाही शुरू होने पर हम इंडिया पोस्ट का पेज देखकर दर और “अंतिम अपडेट” की तारीख एक साथ बदलते हैं और नियम में बदलाव हो तो दर्ज करते हैं। पेज की तारीख तभी बदलती है जब उसमें कुछ सचमुच बदला हो।'] },
-      en ? { id: 'src', h2: 'Sources', p: [`Rate and doubling period: <a href="${site.sourceUrl}" rel="noopener">India Post – Savings schemes</a>, page last updated 23 November 2026. Other post office scheme rates on the rate page come from the same page.`, 'Early-withdrawal values and eligibility notes are general guidance, not the official schedule.'] }
-      : { id: 'src', h2: 'स्रोत', p: [`दर और दोगुना होने की अवधि: <a href="${site.sourceUrl}" rel="noopener">इंडिया पोस्ट – बचत योजनाएँ</a>, पेज अंतिम बार 23 नवंबर 2026 को अपडेट। दर वाले पेज पर बाकी पोस्ट ऑफिस योजनाओं की दरें भी इसी पेज से हैं।`, 'समय से पहले निकासी की राशि और पात्रता की बातें सामान्य मार्गदर्शन हैं, आधिकारिक तालिका नहीं।'] },
+      en ? { id: 'src', h2: 'Sources', p: [`Rate and doubling period: <a href="${site.sourceUrl}" rel="noopener">India Post – Savings schemes</a>, page last updated 28 December 2026. Other post office scheme rates on the rate page come from the same page.`, 'Early-withdrawal values and eligibility notes are general guidance, not the official schedule.'] }
+      : { id: 'src', h2: 'स्रोत', p: [`दर और दोगुना होने की अवधि: <a href="${site.sourceUrl}" rel="noopener">इंडिया पोस्ट – बचत योजनाएँ</a>, पेज अंतिम बार 28 दिसंबर 2026 को अपडेट। दर वाले पेज पर बाकी पोस्ट ऑफिस योजनाओं की दरें भी इसी पेज से हैं।`, 'समय से पहले निकासी की राशि और पात्रता की बातें सामान्य मार्गदर्शन हैं, आधिकारिक तालिका नहीं।'] },
     );
   }
   return out;

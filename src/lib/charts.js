@@ -89,7 +89,7 @@ export function rateSteps({ periods, label }) {
     d += `${i ? 'L' : 'M'}${x0.toFixed(1)} ${sy(p.rate).toFixed(1)} L${x1.toFixed(1)} ${sy(p.rate).toFixed(1)} `;
   });
   out += `<path class="line" d="${d}"/>`;
-  for (let y = 2015; y <= 2026; y += 2) out += `<text class="axis" x="${sx(`${y}-01-01`)}" y="${H - 12}" text-anchor="middle">${y}</text>`;
+  for (let y = 2015; y <= 2027; y += 2) out += `<text class="axis" x="${sx(`${y}-01-01`)}" y="${H - 12}" text-anchor="middle">${y}</text>`;
   const first = periods[0], last = periods.at(-1);
   out += `<text class="val" x="${sx(first.from) + 4}" y="${sy(first.rate) - 8}">${first.rate}%</text><text class="val" x="${right}" y="${sy(last.rate) - 8}" text-anchor="end">${last.rate}%</text>`;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${out}</svg>`;

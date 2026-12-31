@@ -16,7 +16,7 @@ node scripts/check-text.mjs  # words from neighbouring tags never run together
 ## Every quarter (when the new small-savings rates are announced)
 1. Check https://www.indiapost.gov.in/banking-services/savings for the KVP rate and "doubles in N months".
 2. `src/data/rates.json`: set the last period's `to` to the old quarter end, then add a new period with `from`, `to`, `rate`, `months`. Sanity check: `(1 + rate/100) ** (months/12)` should be about 2.
-3. `src/data/site.json`: update `rateQuarter` (from/to/label/labelHi) and `lastUpdated`. Update `current` labels if needed.
+3. `src/data/site.json`: update `rateQuarter` (from/to/label/labelHi/short/shortHi) and `lastUpdated`. Change `titleYear` (the year shown in page titles) each January. If the rate did not change, just extend the last period's `to` in `rates.json` instead of adding a row.
 4. `npm run build && node scripts/check-seo.mjs`, then `npm run deploy`.
 5. Only change `lastUpdated` when something real changed.
 
